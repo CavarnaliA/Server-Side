@@ -1,0 +1,318 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #25364f;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin-top: 0;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #eeeeee;
+}
+
+.button,
+button {
+    display: inline-block;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    background: #25364f;
+    color: white;
+}
+
+.add-button {
+    background: #198754;
+    color: white;
+}
+
+.view-button {
+    background: #0d6efd;
+    color: white;
+}
+
+.edit-button {
+    background: #ffc107;
+    color: black;
+}
+
+.delete-button {
+    background: #dc3545;
+    color: white;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.filters {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.filters form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input,
+select,
+textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.course-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+}
+
+.course-form textarea {
+    min-height: 120px;
+}
+
+.course-form button {
+    margin-top: 10px;
+}
+
+.errors {
+    background: #ffe5e5;
+    border: 1px solid #dc3545;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    color: #a40000;
+}
+
+.message {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.course-details {
+    padding: 15px;
+    background: #f7f7f7;
+    margin-bottom: 20px;
+}
+
+.error-page {
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+/* Шапка приложения */
+.site-header {
+    background-color: #172554;
+    color: white;
+    padding: 20px 28px;
+    margin-bottom: 30px;
+}
+
+/* Название приложения */
+.site-header h1 {
+    margin: 0 0 16px 0;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* Кнопки под названием */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.main-nav a:hover {
+    background-color: #334155;
+}
+
+.main-nav a:last-child {
+    background-color: white;
+    color: #172554;
+    font-weight: 600;
+}
+
+.main-nav a:last-child:hover {
+    background-color: #dbeafe;
+}
+
+/* Небольшие экраны */
+@media (max-width: 700px) {
+    .site-header {
+        padding: 18px;
+    }
+
+    .site-header h1 {
+        font-size: 22px;
+    }
+}
+
+/* Шапка страницы */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    background-color: #172554;
+    color: white;
+    padding: 18px 28px;
+    margin-bottom: 30px;
+}
+
+/* Название приложения */
+.site-header h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+/* Меню */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.main-nav a:hover {
+    background-color: #334155;
+}
+
+/* Ссылка добавления курса */
+.main-nav .add-course-link {
+    background-color: white;
+    color: #172554;
+    font-weight: 600;
+}
+
+.main-nav .add-course-link:hover {
+    background-color: #dbeafe;
+}
+
+/* Для небольших экранов */
+@media (max-width: 700px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.page-navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.page-navigation a {
+    text-decoration: none;
+}
+
+.page-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.page-navigation a.button {
+    display: inline-block;
+    padding: 10px 14px;
+    background-color: #263858;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.page-navigation a.add-button {
+    background-color: #198754;
+}
+
+.page-navigation a:hover {
+    opacity: 0.85;
+}
