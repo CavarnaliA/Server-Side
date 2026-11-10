@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<section class="container">
+
+    <h2>Статистика</h2>
+
+    <p>
+        <strong>Всего преподавателей:</strong>
+        <%= totalTeachers %>
+    </p>
+
+    <p>
+        <strong>Всего курсов:</strong>
+        <%= totalCourses %>
+    </p>
+
+
+    <h3>Количество курсов по семестрам</h3>
+
+    <% if (coursesBySemester.length === 0) { %>
+
+        <p>Нет данных</p>
+
+    <% } else { %>
+
+        <ul>
+
+            <% coursesBySemester.forEach(item => { %>
+
+                <li>
+                    Семестр <%= item.semester %>:
+                    <%= item.courseCount %>
+                </li>
+
+            <% }) %>
+
+        </ul>
+
+    <% } %>
+
+
+    <h3>Количество курсов у преподавателей</h3>
+
+    <% teacherStatistics.forEach(item => { %>
+
+        <p>
+            <%= item.name %>:
+            <%= item.courseCount %>
+        </p>
+
+    <% }) %>
+
+
+    <h3>
+        Преподаватель с наибольшим количеством курсов
+    </h3>
+
+    <% if (topTeacher) { %>
+
+        <p>
+            <%= topTeacher.name %> -
+            <%= topTeacher.courseCount %>
+        </p>
+
+    <% } else { %>
+
+        <p>Нет данных</p>
+
+    <% } %>
+
+</section>
+
+<%- include('partials/footer') %>

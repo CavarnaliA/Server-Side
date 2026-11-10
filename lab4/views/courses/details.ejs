@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+
+<section class="container course-form-card">
+
+    <h2>
+        <%= course.title %>
+    </h2>
+
+    <div class="course-details">
+
+        <p>
+            <strong>Количество кредитов:</strong>
+            <%= course.credits %>
+        </p>
+
+        <p>
+            <strong>Семестр:</strong>
+            <%= course.semester %>
+        </p>
+
+        <p>
+            <strong>Описание:</strong>
+            <%= course.description %>
+        </p>
+
+        <% if (course.Teacher) { %>
+
+            <p>
+                <strong>Преподаватель:</strong>
+                <%= course.Teacher.name %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= course.Teacher.email %>
+            </p>
+
+            <p>
+                <strong>Кафедра:</strong>
+                <%= course.Teacher.department %>
+            </p>
+
+        <% } %>
+
+    </div>
+
+
+    <div class="details-buttons">
+
+        <a
+            href="/courses"
+            class="details-back-button"
+        >
+            Назад
+        </a>
+
+        <a
+            href="/courses/<%= course.id %>/edit"
+            class="details-edit-button"
+        >
+            Редактировать
+        </a>
+
+        <form
+            action="/courses/<%= course.id %>/delete"
+            method="POST"
+            onsubmit="return confirm('Вы действительно хотите удалить этот курс?')"
+        >
+
+            <button
+                type="submit"
+                class="details-delete-button"
+            >
+                Удалить
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<%- include('../partials/footer') %>

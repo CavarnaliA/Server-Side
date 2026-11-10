@@ -1,0 +1,77 @@
+<%- include('../partials/header') %>
+
+<section class="container course-form-card">
+
+    <h2>
+        <%= teacher.name %>
+    </h2>
+
+    <p>
+        <strong>Email:</strong>
+        <%= teacher.email %>
+    </p>
+
+    <p>
+        <strong>Кафедра:</strong>
+        <%= teacher.department %>
+    </p>
+
+    <p>
+        <strong>Учёная степень:</strong>
+        <%= teacher.academicDegree %>
+    </p>
+
+    <p>
+        <strong>Количество курсов:</strong>
+        <%= teacher.Courses.length %>
+    </p>
+
+
+    <h3>Курсы преподавателя</h3>
+
+    <% if (teacher.Courses.length === 0) { %>
+
+        <p>
+            У преподавателя пока нет курсов.
+        </p>
+
+    <% } else { %>
+
+        <ul>
+
+            <% teacher.Courses.forEach(course => { %>
+
+                <li>
+                    <a href="/courses/<%= course.id %>">
+                        <%= course.title %>
+                    </a>
+                </li>
+
+            <% }) %>
+
+        </ul>
+
+    <% } %>
+
+
+    <div class="details-buttons">
+
+        <a
+            href="/teachers"
+            class="details-back-button"
+        >
+            Назад
+        </a>
+
+        <a
+            href="/teachers/<%= teacher.id %>/edit"
+            class="details-edit-button"
+        >
+            Редактировать
+        </a>
+
+    </div>
+
+</section>
+
+<%- include('../partials/footer') %>
