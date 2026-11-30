@@ -1,0 +1,100 @@
+<%- include('../partials/header') %>
+
+<a href="/workouts" class="back-link">
+    ← Все тренировки
+</a>
+
+<div class="detail-card">
+
+    <span class="badge">
+        <%= workoutTypes[workout.type] %>
+    </span>
+
+    <h1><%= workout.title %></h1>
+
+
+    <div class="profile-row">
+
+        <span>Тип тренировки</span>
+
+        <strong>
+            <%= workoutTypes[workout.type] %>
+        </strong>
+
+    </div>
+
+
+    <div class="profile-row">
+
+        <span>Уровень сложности</span>
+
+        <strong>
+            <%= workoutLevels[workout.level] %>
+        </strong>
+
+    </div>
+
+
+    <div class="profile-row">
+
+        <span>Продолжительность</span>
+
+        <strong>
+            <%= workout.durationMinutes %> минут
+        </strong>
+
+    </div>
+
+
+    <div class="profile-row">
+
+        <span>Тренер</span>
+
+        <strong>
+
+            <a href="/trainers/<%= workout.trainer.id %>">
+                <%= workout.trainer.name %>
+            </a>
+
+        </strong>
+
+    </div>
+
+
+    <div class="profile-row">
+
+        <span>Специализация тренера</span>
+
+        <strong>
+            <%= workout.trainer.specialization %>
+        </strong>
+
+    </div>
+
+
+    <% if (currentUser && currentUser.role === 'admin') { %>
+
+        <div class="actions">
+
+            <a href="/workouts/<%= workout.id %>/edit"
+               class="button">
+                Редактировать
+            </a>
+
+            <form method="POST"
+                  action="/workouts/<%= workout.id %>/delete"
+                  onsubmit="return confirm('Удалить эту тренировку?')">
+
+                <button type="submit" class="danger-button">
+                    Удалить
+                </button>
+
+            </form>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include('../partials/footer') %>

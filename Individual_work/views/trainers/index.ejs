@@ -1,0 +1,106 @@
+<%- include('../partials/header') %>
+
+<section class="hero trainers-hero">
+
+    <div class="hero-content">
+
+        <span class="subtitle">FITCLUB / КОМАНДА</span>
+
+        <h1>Наши тренеры</h1>
+
+        <p>
+            Познакомься с командой профессионалов нашего клуба.
+        </p>
+
+        <a href="/workouts" class="button">
+            Смотреть тренировки
+        </a>
+
+    </div>
+
+    <div class="hero-number">
+
+    <% 
+        const count = trainers.length;
+
+        const words = {
+            one: 'тренер',
+            few: 'тренера',
+            many: 'тренеров',
+            other: 'тренеров'
+        };
+
+        const category = new Intl.PluralRules('ru').select(count);
+    %>
+
+    <strong><%= count %></strong>
+
+    <span><%= words[category] %> в клубе</span>
+
+</div>
+
+</section>
+
+
+<div class="section-heading">
+
+    <h2>Команда клуба</h2>
+
+    <% if (currentUser && currentUser.role === 'admin') { %>
+
+        <a href="/trainers/new" class="button">
+            + Добавить тренера
+        </a>
+
+    <% } %>
+
+</div>
+
+
+<% if (trainers.length === 0) { %>
+
+    <div class="empty-message">
+        <h3>Тренеров пока нет</h3>
+        <p>Здесь будет отображаться информация о нашей команде.</p>
+    </div>
+
+<% } else { %>
+
+    <div class="cards">
+
+        <% trainers.forEach(function(trainer) { %>
+
+            <article class="card">
+
+                <div class="avatar">
+                    <%= trainer.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <h3><%= trainer.name %></h3>
+
+                <span class="badge">
+                    <%= trainer.specialization %>
+                </span>
+
+                <p>
+                    Опыт работы: <%= trainer.experienceYears %> лет
+                </p>
+
+                <p>
+                    Стоимость занятия: <%= trainer.hourlyRate %> лей
+                </p>
+
+                <a href="/trainers/<%= trainer.id %>"
+                   class="button">
+                    Подробнее
+                </a>
+
+            </article>
+
+        <% }); %>
+
+    </div>
+
+<% } %>
+
+<%- include('../partials/footer') %>

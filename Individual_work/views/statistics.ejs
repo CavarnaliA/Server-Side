@@ -1,0 +1,111 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="subtitle">FITCLUB / СТАТИСТИКА</span>
+
+        <h1>Статистика клуба</h1>
+
+        <p>
+            Основные показатели работы нашего фитнес-клуба.
+        </p>
+
+    </div>
+
+</section>
+
+
+<h2>Основные показатели</h2>
+
+<div class="statistics-grid">
+
+    <article class="stat-card">
+
+        <span>Всего тренировок</span>
+
+        <strong><%= totalWorkouts %></strong>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <span>Всего тренеров</span>
+
+        <strong><%= totalTrainers %></strong>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <span>Средняя продолжительность тренировки</span>
+
+        <strong><%= averageDuration %> мин.</strong>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <span>Самая длинная тренировка</span>
+
+        <% if (longestWorkout) { %>
+
+            <strong>
+                <%= longestWorkout.durationMinutes %> мин.
+            </strong>
+
+            <p><%= longestWorkout.title %></p>
+
+        <% } else { %>
+
+            <strong>Нет данных</strong>
+
+        <% } %>
+
+    </article>
+
+</div>
+
+
+<h2>Распределение тренировок по типам</h2>
+
+<div class="detail-card">
+
+    <table class="statistics-table">
+
+        <thead>
+            <tr>
+                <th>Тип тренировки</th>
+                <th>Количество</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <% Object.keys(workoutTypes).forEach(function(type) { %>
+
+                <% const item = distribution.find(function(row) {
+                    return row.type === type;
+                }); %>
+
+                <tr>
+
+                    <td><%= workoutTypes[type] %></td>
+
+                    <td><%= item ? item.count : 0 %></td>
+
+                </tr>
+
+            <% }); %>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<%- include('partials/footer') %>

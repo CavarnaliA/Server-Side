@@ -1,0 +1,100 @@
+<%- include('../partials/header') %>
+
+<div class="profile-card">
+
+    <div class="profile-header">
+
+        <div class="avatar">
+            <%= user.name.charAt(0).toUpperCase() %>
+        </div>
+
+        <div>
+
+            <h1><%= user.name %></h1>
+
+            <span class="badge">
+
+                <%= user.role === 'admin'
+                    ? 'Администратор'
+                    : 'Пользователь' %>
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <h2>Личная информация</h2>
+
+
+    <div class="profile-info">
+
+        <div class="profile-row">
+
+            <span>Имя</span>
+
+            <strong><%= user.name %></strong>
+
+        </div>
+
+
+        <div class="profile-row">
+
+            <span>Электронная почта</span>
+
+            <strong><%= user.email %></strong>
+
+        </div>
+
+
+        <div class="profile-row">
+
+            <span>Роль</span>
+
+            <strong>
+                <%= user.role === 'admin'
+                    ? 'Администратор'
+                    : 'Пользователь' %>
+            </strong>
+
+        </div>
+
+
+        <div class="profile-row">
+
+            <span>Дата регистрации</span>
+
+            <strong>
+                <%= user.createdAt.toLocaleString('ru-RU') %>
+            </strong>
+
+        </div>
+
+
+        <div class="profile-row">
+
+            <span>Последний успешный вход</span>
+
+            <strong>
+                <%= user.lastLogin
+                    ? user.lastLogin.toLocaleString('ru-RU')
+                    : 'Нет данных' %>
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <form action="/logout" method="POST">
+
+        <button type="submit">
+            Выйти из аккаунта
+        </button>
+
+    </form>
+
+</div>
+
+<%- include('../partials/footer') %>

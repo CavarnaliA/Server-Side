@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+
+<a href="/trainers" class="back-link">
+    ← Все тренеры
+</a>
+
+<div class="detail-card">
+
+    <div class="profile-header">
+
+        <div class="avatar">
+            <%= trainer.name.charAt(0).toUpperCase() %>
+        </div>
+
+        <div>
+
+            <h1><%= trainer.name %></h1>
+
+            <span class="badge">
+                <%= trainer.specialization %>
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="profile-row">
+        <span>Опыт работы</span>
+        <strong><%= trainer.experienceYears %> лет</strong>
+    </div>
+
+    <div class="profile-row">
+        <span>Стоимость занятия</span>
+        <strong><%= trainer.hourlyRate %> лей</strong>
+    </div>
+
+
+    <% if (currentUser && currentUser.role === 'admin') { %>
+
+        <div class="actions">
+
+            <a href="/trainers/<%= trainer.id %>/edit"
+               class="button">
+                Редактировать
+            </a>
+
+            <form method="POST"
+                  action="/trainers/<%= trainer.id %>/delete"
+                  onsubmit="return confirm('Удалить этого тренера?')">
+
+                <button type="submit" class="danger-button">
+                    Удалить
+                </button>
+
+            </form>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+
+<h2>Тренировки этого тренера</h2>
+
+<% if (trainer.workouts.length === 0) { %>
+
+    <div class="empty-message">
+        У этого тренера пока нет тренировок.
+    </div>
+
+<% } else { %>
+
+    <div class="cards">
+
+        <% trainer.workouts.forEach(function(workout) { %>
+
+            <article class="card">
+
+                <span class="badge">
+                    <%= workoutTypes[workout.type] %>
+                </span>
+
+                <h3><%= workout.title %></h3>
+
+                <p>
+                    <%= workout.durationMinutes %> мин.
+                </p>
+
+                <a href="/workouts/<%= workout.id %>"
+                   class="button">
+                    Подробнее
+                </a>
+
+            </article>
+
+        <% }); %>
+
+    </div>
+
+<% } %>
+
+<%- include('../partials/footer') %>

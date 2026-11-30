@@ -1,0 +1,140 @@
+<%- include('../partials/header') %>
+
+<div class="form-card">
+
+    <a href="/workouts" class="back-link">
+        ← Назад к тренировкам
+    </a>
+
+    <h1>
+        <%= editing
+            ? 'Редактирование тренировки'
+            : 'Добавление тренировки' %>
+    </h1>
+
+
+    <% if (errors.length > 0) { %>
+
+        <div class="error-message">
+
+            <% errors.forEach(function(error) { %>
+                <p><%= error %></p>
+            <% }); %>
+
+        </div>
+
+    <% } %>
+
+
+    <form method="POST"
+          action="<%= editing ? '/workouts/' + workout.id + '/edit' : '/workouts' %>">
+
+
+        <label for="title">Название тренировки</label>
+
+        <input type="text"
+               id="title"
+               name="title"
+               value="<%= workout.title || '' %>"
+               required>
+
+
+        <label for="type">Тип тренировки</label>
+
+        <select id="type" name="type" required>
+
+            <option value="">Выберите тип</option>
+
+            <% Object.keys(workoutTypes).forEach(function(type) { %>
+
+                <option value="<%= type %>"
+                    <%= workout.type === type ? 'selected' : '' %>>
+
+                    <%= workoutTypes[type] %>
+
+                </option>
+
+            <% }); %>
+
+        </select>
+
+
+        <label for="level">Уровень сложности</label>
+
+        <select id="level" name="level" required>
+
+            <option value="">Выберите уровень</option>
+
+            <% Object.keys(workoutLevels).forEach(function(level) { %>
+
+                <option value="<%= level %>"
+                    <%= workout.level === level ? 'selected' : '' %>>
+
+                    <%= workoutLevels[level] %>
+
+                </option>
+
+            <% }); %>
+
+        </select>
+
+
+        <label for="durationMinutes">
+            Продолжительность (минут)
+        </label>
+
+        <input type="number"
+               id="durationMinutes"
+               name="durationMinutes"
+               min="10"
+               max="240"
+               value="<%= workout.durationMinutes ?? '' %>"
+               required>
+
+
+        <label for="trainerId">Тренер</label>
+
+        <select name="trainerId" id="trainerId" required>
+
+            <option value="">Выберите тренера</option>
+
+            <% trainers.forEach(function(trainer) { %>
+
+                <option value="<%= trainer.id %>"
+                    <%= String(workout.trainerId) === String(trainer.id)
+                        ? 'selected' : '' %>>
+
+                    <%= trainer.name %>
+
+                </option>
+
+            <% }); %>
+
+        </select>
+
+
+        <% if (trainers.length === 0) { %>
+
+            <div class="error-message">
+                Сначала необходимо добавить хотя бы одного тренера.
+            </div>
+
+            <a href="/trainers/new" class="button">
+                Добавить тренера
+            </a>
+
+        <% } else { %>
+
+            <button type="submit">Сохранить</button>
+
+        <% } %>
+
+        <a href="/workouts" class="secondary-button">
+            Отмена
+        </a>
+
+    </form>
+
+</div>
+
+<%- include('../partials/footer') %>

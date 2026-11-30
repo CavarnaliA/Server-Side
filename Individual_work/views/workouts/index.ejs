@@ -1,0 +1,219 @@
+<%- include('../partials/header') %>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="subtitle">FITCLUB / ТРЕНИРОВКИ</span>
+
+        <h1>Стань сильнее.<br>Двигайся вперёд.</h1>
+
+        <p>
+            Выбирай тренировки по своему уровню подготовки
+            и знакомься с тренерами нашего клуба.
+        </p>
+
+        <a href="/trainers" class="button">
+            Наши тренеры
+        </a>
+
+    </div>
+
+    <div class="hero-number">
+
+    <%
+        const count = workouts.length;
+
+        const words = {
+            one: 'тренировка',
+            few: 'тренировки',
+            many: 'тренировок',
+            other: 'тренировок'
+        };
+
+        const category = new Intl.PluralRules('ru').select(count);
+    %>
+
+    <span><%= category === 'one' ? 'Найдена' : 'Найдено' %></span>
+
+    <strong><%= count %></strong>
+
+    <span><%= words[category] %></span>
+
+</div>
+
+</section>
+
+
+<div class="section-heading">
+
+    <h2>Наши тренировки</h2>
+
+    <% if (currentUser && currentUser.role === 'admin') { %>
+
+        <a href="/workouts/new" class="button">
+            + Добавить тренировку
+        </a>
+
+    <% } %>
+
+</div>
+
+
+<form action="/workouts" method="GET" class="filter-form">
+
+    <div class="filter-field">
+
+        <label for="search">Поиск</label>
+
+        <input type="search"
+               id="search"
+               name="search"
+               placeholder="Название тренировки"
+               value="<%= filters.search %>">
+
+    </div>
+
+
+    <div class="filter-field">
+
+        <label for="type">Тип тренировки</label>
+
+        <select id="type" name="type">
+
+            <option value="">Все типы</option>
+
+            <% Object.keys(workoutTypes).forEach(function(type) { %>
+
+                <option value="<%= type %>"
+                    <%= filters.type === type ? 'selected' : '' %>>
+
+                    <%= workoutTypes[type] %>
+
+                </option>
+
+            <% }); %>
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-field">
+
+        <label for="level">Уровень сложности</label>
+
+        <select id="level" name="level">
+
+            <option value="">Все уровни</option>
+
+            <% Object.keys(workoutLevels).forEach(function(level) { %>
+
+                <option value="<%= level %>"
+                    <%= filters.level === level ? 'selected' : '' %>>
+
+                    <%= workoutLevels[level] %>
+
+                </option>
+
+            <% }); %>
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-field">
+
+        <label for="sort">Сортировка</label>
+
+        <select id="sort" name="sort">
+
+            <option value="ASC"
+                <%= filters.sort === 'ASC' ? 'selected' : '' %>>
+                От А до Я
+            </option>
+
+            <option value="DESC"
+                <%= filters.sort === 'DESC' ? 'selected' : '' %>>
+                От Я до А
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-actions">
+
+        <button type="submit">Применить</button>
+
+        <a href="/workouts" class="secondary-button">
+            Сбросить
+        </a>
+
+    </div>
+
+</form>
+
+
+<% if (workouts.length === 0) { %>
+
+    <div class="empty-message">
+
+        <h3>Тренировки не найдены</h3>
+
+        <p>Здесь будут отображаться подходящие тренировки.</p>
+
+    </div>
+
+<% } else { %>
+
+    <div class="cards">
+
+        <% workouts.forEach(function(workout) { %>
+
+            <article class="card workout-card">
+
+                <img
+                    src="/images/<%= workout.type %>.jpg"
+                    alt="<%= workoutTypes[workout.type] %>"
+                    class="workout-photo"
+                    loading="lazy"
+                >
+
+                <span class="badge">
+                    <%= workoutTypes[workout.type] %>
+                </span>
+
+                <h3><%= workout.title %></h3>
+
+                <p>
+                    <strong>Уровень:</strong>
+                    <%= workoutLevels[workout.level] %>
+                </p>
+
+                <p>
+                    <strong>Продолжительность:</strong>
+                    <%= workout.durationMinutes %> мин.
+                </p>
+
+                <p>
+                    <strong>Тренер:</strong>
+                    <%= workout.trainer.name %>
+                </p>
+
+                <a href="/workouts/<%= workout.id %>"
+                   class="button">
+                    Подробнее
+                </a>
+
+            </article>
+
+        <% }); %>
+
+    </div>
+
+<% } %>
+
+<%- include('../partials/footer') %>
