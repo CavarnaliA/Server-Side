@@ -1,0 +1,72 @@
+
+<%- include('../partials/header') %>
+
+<div class="course-editor">
+
+    <h2>Добавить преподавателя</h2>
+
+    <% if (errors.length > 0) { %>
+        <div class="message">
+            <% errors.forEach(error => { %>
+                <p><%= error %></p>
+            <% }) %>
+        </div>
+    <% } %>
+
+    <form action="/teachers" method="POST" novalidate>
+
+        <label for="name">Имя преподавателя</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= formData.name || '' %>"
+            placeholder="Введите имя преподавателя"
+            required
+        >
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            value="<%= formData.email || '' %>"
+            placeholder="Введите email"
+            required
+        >
+
+        <label for="department">Кафедра</label>
+        <input
+            type="text"
+            id="department"
+            name="department"
+            value="<%= formData.department || '' %>"
+            placeholder="Введите название кафедры"
+            required
+        >
+
+        <label for="academicDegree">Учёная степень</label>
+        <input
+            type="text"
+            id="academicDegree"
+            name="academicDegree"
+            value="<%= formData.academicDegree || '' %>"
+            placeholder="Введите учёную степень"
+            required
+        >
+
+        <div class="course-editor-buttons">
+            <button type="submit" class="course-save-button">
+                Сохранить
+            </button>
+
+            <a href="/teachers" class="course-back-button">
+                Назад
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,62 @@
+
+<%- include('../partials/header') %>
+
+<h1>Редактировать преподавателя</h1>
+
+<% if (errors.length > 0) { %>
+    <div class="message">
+        <% errors.forEach(error => { %>
+            <p><%= error %></p>
+        <% }) %>
+    </div>
+<% } %>
+
+<form
+    action="/teachers/<%= teacher.id %>/edit"
+    method="POST"
+    novalidate
+>
+    <label for="name">Имя</label>
+    <input
+        type="text"
+        id="name"
+        name="name"
+        value="<%= formData.name %>"
+        required
+    >
+
+    <label for="email">Email</label>
+    <input
+        type="email"
+        id="email"
+        name="email"
+        value="<%= formData.email %>"
+        required
+    >
+
+    <label for="department">Кафедра</label>
+    <input
+        type="text"
+        id="department"
+        name="department"
+        value="<%= formData.department %>"
+        required
+    >
+
+    <label for="academicDegree">Учёная степень</label>
+    <input
+        type="text"
+        id="academicDegree"
+        name="academicDegree"
+        value="<%= formData.academicDegree %>"
+        required
+    >
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+
+<p>
+    <a href="/teachers/<%= teacher.id %>">Назад</a>
+</p>
+
+<%- include('../partials/footer') %>

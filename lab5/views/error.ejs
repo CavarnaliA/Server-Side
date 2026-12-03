@@ -1,0 +1,41 @@
+
+<%- include('partials/header') %>
+
+<div class="error-page">
+
+    <% if (message === 'Необходимо выполнить вход') { %>
+
+        <h2>401 - Необходим вход</h2>
+
+        <p>
+            Чтобы выполнить это действие,
+            необходимо войти в аккаунт.
+        </p>
+
+        <div class="error-buttons">
+            <a href="/login" class="error-login-button">
+                Войти
+            </a>
+
+            <a href="/courses" class="back-button">
+                К списку курсов
+            </a>
+        </div>
+
+    <% } else { %>
+
+        <h2>Ошибка</h2>
+
+        <p><%= message %></p>
+
+        <div class="error-buttons">
+            <a href="/courses" class="back-button">
+                К списку курсов
+            </a>
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

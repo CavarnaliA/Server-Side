@@ -1,0 +1,99 @@
+
+<%- include('../partials/header') %>
+
+<div class="detail-page">
+
+    <h2><%= course.title %></h2>
+
+    <div class="detail-info">
+
+        <div class="detail-row">
+            <span class="detail-label">Кредиты</span>
+            <span><%= course.credits %></span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Семестр</span>
+            <span><%= course.semester %></span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Описание</span>
+            <span><%= course.description %></span>
+        </div>
+
+    </div>
+
+    <div class="detail-section">
+
+        <h3>Преподаватель</h3>
+
+        <% if (course.Teacher) { %>
+
+            <div class="detail-info">
+
+                <div class="detail-row">
+                    <span class="detail-label">Имя</span>
+                    <span>
+                        <a href="/teachers/<%= course.Teacher.id %>">
+                            <%= course.Teacher.name %>
+                        </a>
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span><%= course.Teacher.email %></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Кафедра</span>
+                    <span><%= course.Teacher.department %></span>
+                </div>
+
+            </div>
+
+        <% } else { %>
+            <p>Преподаватель не найден.</p>
+        <% } %>
+
+    </div>
+
+    <div class="details-buttons">
+
+        <a
+            href="/courses"
+            class="details-back-button"
+        >
+            К списку курсов
+        </a>
+
+        <% if (currentUser && currentUser.role === 'admin') { %>
+
+            <a
+                href="/courses/<%= course.id %>/edit"
+                class="details-edit-button"
+            >
+                Редактировать
+            </a>
+
+            <form
+                action="/courses/<%= course.id %>/delete"
+                method="POST"
+                onsubmit="return confirm('Удалить курс?')"
+            >
+                <button
+                    type="submit"
+                    class="details-delete-button"
+                >
+                    Удалить
+                </button>
+            </form>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

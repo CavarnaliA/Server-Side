@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Система управления учебными курсами</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/js/notifications.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+
+    <a href="/courses" class="site-brand">
+        Система управления учебными курсами
+    </a>
+
+    <nav class="header-navigation">
+        <a href="/courses">Курсы</a>
+        <a href="/teachers">Преподаватели</a>
+
+        <% if (currentUser && currentUser.role === 'admin') { %>
+            <a href="/courses/new">Добавить курс</a>
+            <a href="/teachers/new">Добавить преподавателя</a>
+        <% } %>
+
+        <% if (currentUser) { %>
+            <a href="/statistics">Статистика</a>
+        <% } %>
+    </nav>
+
+    <div class="header-account">
+
+        <% if (currentUser) { %>
+
+            <a href="/profile" class="account-profile">
+                <span class="account-avatar">
+                    <%= currentUser.name.charAt(0).toUpperCase() %>
+                </span>
+
+                <span class="account-details">
+                    <span class="account-name">
+                        <%= currentUser.name %>
+                    </span>
+
+                    <span class="account-role">
+                        <%= currentUser.role === 'admin'
+                            ? 'Администратор'
+                            : 'Пользователь' %>
+                    </span>
+                </span>
+            </a>
+
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit" class="header-logout">
+                    Выход
+                </button>
+            </form>
+
+        <% } else { %>
+
+            <a href="/login" class="account-link">Вход</a>
+            <a href="/register" class="account-link">Регистрация</a>
+
+        <% } %>
+
+    </div>
+
+</header>
+
+<div id="notifications" class="notifications-container"></div>
+
+<main>
+    <div class="container">
